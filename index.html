@@ -55,6 +55,7 @@ footer{max-width:var(--max);margin:auto;padding:32px 28px 100px;display:flex;jus
 .checkout{border:0;background:var(--red);color:white;padding:15px 20px;font-size:10px;font-weight:900;letter-spacing:.16em;cursor:pointer}.checkout:disabled{opacity:.5;cursor:wait}
 .status{color:#c7c9c7;font-size:11px;min-height:20px;margin-top:12px}
 
+.legal-links{display:flex;gap:18px;flex-wrap:wrap}.legal-links a:hover{color:var(--white)}
 @media(max-width:720px){
 .nav{padding:12px 18px 10px;display:grid;grid-template-columns:1fr auto;gap:10px 14px}
 .logo{font-size:16px;align-self:center}
@@ -124,7 +125,17 @@ section.products{padding-left:13px;padding-right:13px}
 <div class="status" id="status" aria-live="polite"></div></section>
 <section class="about"><div class="about-inner"><div><div class="eyebrow">BLACKFJORD MEN</div><h2>KEIN THEATER.<br>NUR DEIN STANDARD.</h2></div><div class="about-line"><p>Gute Pflege muss nicht kompliziert sein. BLACKFJORD MEN steht für eine klare Auswahl, einen direkten Auftritt und Produkte, die in deinen Alltag passen. Ohne Schnickschnack. Mit Charakter.</p></div></div></section>
 </main>
-<footer><span>© BLACKFJORD MEN</span><span>BLACKFJORD GmbH · AUSTRIA</span><span>PFLEGE MIT CHARAKTER.</span></footer>
+<footer>
+<span>© BLACKFJORD MEN</span>
+<span>BLACKFJORD GmbH · AUSTRIA</span>
+<span class="legal-links">
+<a href="https://care.blackfjord.at/impressum">IMPRESSUM</a>
+<a href="https://care.blackfjord.at/agb">AGB</a>
+<a href="https://care.blackfjord.at/widerruf">WIDERRUF</a>
+<a href="https://care.blackfjord.at/datenschutz">DATENSCHUTZ</a>
+</span>
+<span>PFLEGE MIT CHARAKTER.</span>
+</footer>
 <div class="cartbar" id="cartbar"><div class="cartbar-inner"><div class="cartinfo"><strong id="cartcount">0 ARTIKEL</strong><span id="cartlabel">Wähle deine Produkte.</span></div><button class="checkout" id="checkout">ZUM CHECKOUT →</button></div></div>
 <script>
 const API="/api";const money=new Intl.NumberFormat("de-AT",{style:"currency",currency:"EUR"});const quantities={};const productById={};

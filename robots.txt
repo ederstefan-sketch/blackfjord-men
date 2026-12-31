@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://men.blackfjord.at/sitemap.xml

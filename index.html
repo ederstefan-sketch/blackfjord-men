@@ -193,13 +193,42 @@ footer{line-height:1.7}
   }
 }
 
+
+/* BLACKFJORD MEN – Hero Text Rotation */
+.hero-rotator {
+  display: grid;
+  position: relative;
+  min-height: 2.73em;
+}
+.hero-message {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .65s ease, transform .65s ease, visibility .65s;
+  pointer-events: none;
+}
+.hero-message.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-message { transition: none; }
+}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header><nav class="nav"><a class="logo" href="#">BLACKFJORD<span>.</span> MEN</a><div class="navlinks"><a href="#face">FACE</a><a href="#body">BODY</a><a href="#hair">HAIR</a><a href="#beard">BEARD</a></div><a class="navcart" href="#produkte">WARENKORB <b id="navcount">0</b></a></nav></header>
 <main>
-<section class="hero"><div class="hero-inner"><div class="kicker">BLACKFJORD MEN / PFLEGE MIT CHARAKTER</div><h1>MÄNNERPFLEGE.<br><span>OHNE</span><br>SCHNICKSCHNACK.</h1><p>Kein Beauty-Gelaber. Keine überflüssigen Versprechen. Nur Pflege, die ihren Job macht – klar, direkt und kompromisslos.</p><a class="cta" href="#produkte">Produkte entdecken <span>↘</span></a></div><div class="hero-mark">BF</div></section>
+<section class="hero"><div class="hero-inner"><div class="kicker">BLACKFJORD MEN / PFLEGE MIT CHARAKTER</div><h1 class="hero-rotator" aria-live="polite">
+<span class="hero-message active">MÄNNERPFLEGE.<br>OHNE<br>SCHNICKSCHNACK.</span>
+<span class="hero-message">WENIGER REDEN.<br>BESSER<br>PFLEGEN.</span>
+<span class="hero-message">DEIN STIL.<br>DEINE<br>PFLEGE.</span>
+<span class="hero-message">GUT AUSSEHEN.<br>SICH GUT<br>FÜHLEN.</span>
+</h1><p>Kein Beauty-Gelaber. Keine überflüssigen Versprechen. Nur Pflege, die ihren Job macht – klar, direkt und kompromisslos.</p><a class="cta" href="#produkte">Produkte entdecken <span>↘</span></a></div><div class="hero-mark">BF</div></section>
 <div class="strip"><div class="strip-inner"><span><strong>KLAR.</strong> DIREKT. UNKOMPLIZIERT.</span><span>PFLEGE MIT CHARAKTER</span><span>BLACKFJORD MEN</span></div></div>
 <section class="products" id="produkte"><div class="section-head"><div><div class="eyebrow">DAS SORTIMENT</div><h2>WENIGER SHOW.<br>MEHR PFLEGE.</h2></div><p></p></div>
 <div class="category" id="face"><h3>FACE</h3><span>GESICHTSPFLEGE</span></div><div class="grid" id="grid-FACE"><div class="empty">PRODUKTE WERDEN GELADEN …</div></div>
@@ -235,4 +264,17 @@ async function loadProducts(){const status=document.getElementById("status");try
 document.getElementById("checkout").addEventListener("click",async()=>{const lines=Object.entries(quantities).filter(([,q])=>q>0).map(([merchandiseId,quantity])=>({merchandiseId,quantity}));if(!lines.length)return;const b=document.getElementById("checkout");b.disabled=true;b.textContent="WIRD ERSTELLT …";try{const r=await fetch(API+"/cart/create",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lines})});const data=await r.json();if(!r.ok||!data.checkoutUrl)throw new Error(data.error||"Checkout konnte nicht erstellt werden.");location.href=data.checkoutUrl}catch(e){document.getElementById("status").textContent=e.message||"Warenkorb konnte nicht erstellt werden.";b.disabled=false;b.textContent="ERNEUT VERSUCHEN →"}});
 loadProducts();updateCart();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a721a94edd64d87b',t:'MTc5ODY0MDE3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a721a94edd64d87b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a721a94edd64d87b',t:'MTc5ODY0MDE3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a721a94edd64d87b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();
+/* BLACKFJORD MEN – Hero Text Rotation */
+(() => {
+  const messages = document.querySelectorAll(".hero-message");
+  if (messages.length < 2) return;
+  let current = 0;
+  setInterval(() => {
+    messages[current].classList.remove("active");
+    current = (current + 1) % messages.length;
+    messages[current].classList.add("active");
+  }, 4500);
+})();
+
+</script></body></html>

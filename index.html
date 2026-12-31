@@ -204,14 +204,14 @@ footer{line-height:1.7}
   grid-area: 1 / 1;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity .65s ease, transform .65s ease, visibility .65s;
+  transform: none;
+  transition: opacity 1.4s ease, visibility 1.4s;
   pointer-events: none;
 }
 .hero-message.active {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-message { transition: none; }
@@ -274,7 +274,7 @@ loadProducts();updateCart();
     messages[current].classList.remove("active");
     current = (current + 1) % messages.length;
     messages[current].classList.add("active");
-  }, 4500);
+  }, 8000);
 })();
 
 </script></body></html>

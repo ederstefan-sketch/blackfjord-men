@@ -360,6 +360,13 @@ footer .social-icons a {
 .nav-actions .social-icons a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:40px}
 @media(max-width:720px){.nav-actions{gap:8px}.nav-actions .social-icons{gap:2px}.nav-actions .social-icons a{width:28px;height:40px}}
 @media(max-width:380px){.nav-actions{gap:5px}.nav-actions .social-icons a{width:24px}}
+
+/* Gründerbild neben Über uns */
+.trust-inner{grid-template-columns:minmax(240px,340px) 1fr 1fr;align-items:center}
+.trust-photo{margin:0}
+.trust-photo img{display:block;width:100%;height:auto;border:1px solid #2a2e30;border-radius:3px}
+.trust-photo figcaption{margin-top:10px;font-size:9px;letter-spacing:.18em;color:#8b9092;font-weight:800}
+@media(max-width:900px){.trust-inner{grid-template-columns:1fr}.trust-photo{max-width:420px}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -410,7 +417,7 @@ fbq('init','1901758537682839');fbq('track','PageView');
 <div class="category" id="beard"><h3>BEARD</h3><span>BARTPFLEGE</span></div><div id="grid-BEARD" class="grid"><div class="empty">BEARD — KOMMT BALD.<form class="waitlist" onsubmit="location.href='mailto:office@blackfjord.at?subject='+encodeURIComponent('BEARD Warteliste')+'&body='+encodeURIComponent('Bitte setzt mich auf die BEARD-Warteliste: '+this.email.value);return false"><input type="email" name="email" required placeholder="deine@email.at" aria-label="E-Mail für BEARD-Warteliste"><button type="submit">AUF DIE WARTELISTE</button></form></div></div>
 <div class="status" id="status" aria-live="polite"></div></section>
 <section class="about"><div class="about-inner"><div><div class="eyebrow">BLACKFJORD MEN</div><h2>KEIN THEATER.<br>NUR DEIN STANDARD.</h2></div><div class="about-line"><p>Gute Pflege muss nicht kompliziert sein. BLACKFJORD MEN steht für eine klare Auswahl, einen direkten Auftritt und Produkte, die in deinen Alltag passen. Ohne Schnickschnack. Mit Charakter.</p></div></div></section>
-<section class="trust"><div class="trust-inner"><div><div class="eyebrow">AUS ÖSTERREICH</div><h2>Entwickelt in Franking, Oberösterreich.</h2><p>BLACKFJORD MEN ist die erste Linie der BLACKFJORD GmbH. Gegründet und entwickelt von Stefan Eder – Pflege mit Charakter, direkt aus der Region, ohne Schnickschnack.</p></div><ul class="trust-facts"><li><strong>Versand gratis ab 49,90 €</strong> – darunter fallen Versandkosten im Checkout an.</li><li><strong>Sicherer Checkout</strong> – Zahlung über shop.blackfjord.at im Shopify-Checkout.</li><li><strong>14 Tage Widerruf</strong> – laut AGB und Widerrufsbelehrung.</li></ul></div></section>
+<section class="trust"><div class="trust-inner"><figure class="trust-photo"><img src="/gruender.jpg" alt="Stefan Eder, Gründer von BLACKFJORD MEN, mit Icelandic Volcano Face & Body Scrub" loading="lazy"><figcaption>STEFAN EDER · GRÜNDER & ENTWICKLER</figcaption></figure><div><div class="eyebrow">AUS ÖSTERREICH</div><h2>Entwickelt in Franking, Oberösterreich.</h2><p>BLACKFJORD MEN ist die erste Linie der BLACKFJORD GmbH. Gegründet und entwickelt von Stefan Eder – Pflege mit Charakter, direkt aus der Region, ohne Schnickschnack.</p></div><ul class="trust-facts"><li><strong>Versand gratis ab 49,90 €</strong> – darunter fallen Versandkosten im Checkout an.</li><li><strong>Sicherer Checkout</strong> – Zahlung über shop.blackfjord.at im Shopify-Checkout.</li><li><strong>14 Tage Widerruf</strong> – laut AGB und Widerrufsbelehrung.</li></ul></div></section>
 </main>
 <footer>
 <span>© BLACKFJORD MEN</span>

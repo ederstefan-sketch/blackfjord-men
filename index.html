@@ -153,6 +153,15 @@ h2{font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-.04em;margin:0
 .gallery-main{height:340px;padding:18px}
 }
 @media(max-width:430px){.cat-grid{grid-template-columns:1fr}.logo{font-size:15px}.social-icons a{width:27px}.navcart{padding:9px;font-size:9px}}
+
+.routinebar{padding:26px 0 6px}
+.routinebar-inner{display:flex;align-items:center;gap:18px;background:#181b1d;border:1px solid #373b3e;border-radius:12px;padding:18px 26px;flex-wrap:wrap}
+.rstep{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;flex:1;min-width:200px}
+.rstep b{width:40px;height:40px;border-radius:50%;background:#c52b2e;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.rstep strong{display:block;letter-spacing:.06em}
+.rstep span{color:#aaadae;font-size:14px}
+.rarrow{color:#d34a4d;font-size:26px;font-weight:700}
+@media(max-width:760px){.rarrow{display:none}.rstep{min-width:100%}}
 </style>
 </head>
 <body>
@@ -161,10 +170,10 @@ h2{font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-.04em;margin:0
 <header><nav class="nav">
 <a class="logo" href="/">BLACKFJORD<span>.</span> MEN</a>
 <div class="navlinks">
-<a href="#kategorien" data-cat-link="HAIR">Haar</a>
-<a href="#kategorien" data-cat-link="FACE">Gesicht</a>
-<a href="#kategorien" data-cat-link="BODY">Körper</a>
-<a href="#kategorien" data-cat-link="BEARD">Bart</a>
+<a href="#artikel" data-cat-link="HAIR">Haar</a>
+<a href="#artikel" data-cat-link="FACE">Gesicht</a>
+<a href="#artikel" data-cat-link="BODY">Körper</a>
+<a href="#artikel" data-cat-link="BEARD">Bart</a>
 <a href="#bundle" data-cat-link="BUNDLE">Bundles</a>
 </div>
 <div class="nav-actions"><span class="social-icons">
@@ -180,27 +189,11 @@ h2{font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-.04em;margin:0
 <a class="cta" href="#artikel">Routine ansehen</a>
 </div></section>
 
-<section id="kategorien"><div class="wrap">
-<div class="eyebrow">Kategorien</div>
-<h2>Was brauchst du?</h2>
-<p class="lead">Klare Auswahl statt Regalwand. Neue Artikel landen automatisch in ihrer Kategorie.</p>
-<div class="cat-grid">
-<button class="cat-card" type="button" onclick="setFilter('HAIR');document.getElementById('artikel').scrollIntoView({behavior:'smooth'})"><strong>Haar</strong><span>2-in-1 Wash und mehr</span><em>Alle Artikel →</em></button>
-<button class="cat-card" type="button" onclick="setFilter('FACE');document.getElementById('artikel').scrollIntoView({behavior:'smooth'})"><strong>Gesicht</strong><span>Scrub · Cream · Eye Cream</span><em>Alle Artikel →</em></button>
-<button class="cat-card" type="button" onclick="setFilter('BODY');document.getElementById('artikel').scrollIntoView({behavior:'smooth'})"><strong>Körper</strong><span>Hand &amp; Body Wash</span><em>Alle Artikel →</em></button>
-<button class="cat-card" type="button" onclick="setFilter('BEARD');document.getElementById('artikel').scrollIntoView({behavior:'smooth'})"><strong>Bart</strong><span>Kommt bald – Warteliste offen</span><em>Ansehen →</em></button>
-</div>
-</div></section>
-
-<section class="routine"><div class="wrap">
-<div class="eyebrow">Die Routine</div>
-<h2>Drei Schritte. Fertig.</h2>
-<div class="steps">
-<div class="step"><b>SCHRITT 1</b><h3>Waschen</h3><p>2-in-1 Hair &amp; Body Wash, täglich. Ein Produkt für Haare und Körper.</p></div>
-<div class="step"><b>SCHRITT 2</b><h3>Peelen</h3><p>Icelandic Volcano Scrub, 1–2x pro Woche. Weg mit abgestorbener Haut.</p></div>
-<div class="step"><b>SCHRITT 3</b><h3>Pflegen</h3><p>Face Cream und Eye Cream, morgens und abends. Mehr braucht es nicht.</p></div>
-</div>
-</div></section>
+<section class="routinebar"><div class="wrap"><div class="routinebar-inner">
+<a class="rstep" href="/produkte/2-in-1-hair-body-wash-for-men"><b>1</b><div><strong>WASCHEN</strong><span>2-in-1 Hair &amp; Body Wash</span></div></a><span class="rarrow">→</span>
+<a class="rstep" href="/produkte/icelandic-volcano-face-body-scrub"><b>2</b><div><strong>PEELEN</strong><span>Icelandic Volcano Scrub</span></div></a><span class="rarrow">→</span>
+<a class="rstep" href="/produkte/hyaluronic-acid-face-cream-for-men"><b>3</b><div><strong>PFLEGEN</strong><span>Face Cream + Eye Cream</span></div></a>
+</div></div></section>
 
 <section id="artikel"><div class="wrap">
 <div class="eyebrow">Das Sortiment</div>

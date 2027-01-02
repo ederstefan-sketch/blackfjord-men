@@ -251,6 +251,7 @@ function isBundle(p){return p.category==="OTHER"||/bundle|minimum|set/i.test(p.t
 function productCat(p){return isBundle(p)?"BUNDLE":(p.category||"OTHER")}
 function variantOf(p){const vs=p.variants?.nodes||[];return vs.find(v=>v.availableForSale)||vs[0]||null}
 function priceOf(p){const v=variantOf(p);return Number(v?.price?.amount??p.priceRange?.minVariantPrice?.amount??0)}
+function splitDesc(text){const t=plainText(text||"");const m=t.match(/^(.*?)(?:Anwendung\s*:?\s*)(.*?)(?:Details\s*:?\s*)(.*)$/);if(m)return{main:m[1].trim(),use:m[2].trim(),details:m[3].trim()};const m2=t.match(/^(.*?)(?:Anwendung\s*:?\s*)(.*)$/);if(m2)return{main:m2[1].trim(),use:m2[2].trim(),details:""};return{main:t,use:"",details:""}}
 function plainText(s){return String(s||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim()}
 function registerProduct(p){const v=variantOf(p);if(!v)return null;productByVariant[v.id]=p;priceById[v.id]=priceOf(p);if(!(v.id in quantities))quantities[v.id]=0;return v}
 function updateCart(){let count=0,total=0;Object.entries(quantities).forEach(([id,n])=>{count+=n;total+=n*(priceById[id]||0)});
@@ -354,7 +355,8 @@ async function init(){
   document.getElementById("p-title").textContent=p.title;
   document.getElementById("p-price").innerHTML=money.format(price)+' <small>inkl. MwSt., zzgl. Versand – gratis ab 49,90 €</small>';
   const size=metaField(p,["size","groesse","inhalt","volume"]);
-  document.getElementById("p-desc").innerHTML=p.descriptionHtml||esc(p.description||"").replace(/\n/g,"<br>");
+  const parts=splitDesc(p.description);
+  document.getElementById("p-desc").innerHTML="<p>"+esc(parts.main)+"</p>";
   if(size)document.getElementById("p-size").textContent=size;
 
   const main=document.getElementById("gallery-main");
@@ -378,9 +380,9 @@ async function init(){
   else addBtn.addEventListener("click",()=>{if(!quantities[v.id])changeQty(v.id,1);document.getElementById("cartbar").scrollIntoView({behavior:"smooth"})});
 
   const defaults=CAT_DEFAULTS[cat]||CAT_DEFAULTS.FACE;
-  document.getElementById("p-use").textContent=metaField(p,["anwendung","usage","how_to_use"])||defaults.use;
-  const detailsRaw=metaField(p,["details","inhaltsstoffe","ingredients"]);
-  const details=detailsRaw?detailsRaw.split(/\n|;/).map(s=>s.trim()).filter(Boolean):defaults.details.slice();
+  document.getElementById("p-use").textContent=metaField(p,["anwendung","usage","how_to_use"])||parts.use||defaults.use;
+  const detailsRaw=metaField(p,["details","inhaltsstoffe","ingredients"])||parts.details;
+  const details=detailsRaw?detailsRaw.split(/\n|;|·/).map(s=>s.trim()).filter(Boolean):defaults.details.slice();
   if(size&&!details.includes(size))details.unshift(size);
   document.getElementById("p-details").innerHTML=details.map(d=>"<li>"+esc(d)+"</li>").join("");
 

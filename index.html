@@ -295,7 +295,7 @@ if(delta>0&&window.fbq)fbq('track','AddToCart',{content_ids:[id],content_type:'p
 updateCart()}
 function starsHtml(avg,count){if(!count||!avg)return "";const full=Math.round(avg);return '<div class="stars" aria-label="'+avg.toFixed(1).replace(".",",")+' von 5 Sternen">'+"★".repeat(full)+"☆".repeat(5-full)+"<small>"+avg.toFixed(1).replace(".",",")+" ("+count+")</small></div>"}
 function cardHtml(p,review){const v=registerProduct(p);if(!v)return "";const slug=productSlug(p);const img=p.featuredImage?.url||p.images?.nodes?.[0]?.url;
-const desc=plainText(p.description).slice(0,140);
+const desc=plainText(p.description).split(/Anwendung\s*:?/)[0].trim().slice(0,140);
 return '<article class="product" data-category="'+esc(productCat(p))+'">'
 +'<a class="product-image" href="/produkte/'+esc(slug)+'">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.featuredImage?.altText||p.title)+'">':'<span class="no-image">BLACKFJORD MEN</span>')+'</a>'
 +'<div class="product-copy"><div class="product-type">'+esc(CAT_LABEL[productCat(p)]||productCat(p))+' / BLACKFJORD MEN</div>'

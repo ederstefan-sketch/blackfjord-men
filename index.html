@@ -162,7 +162,7 @@ h2{font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-.04em;margin:0
 .rstep span{color:#aaadae;font-size:14px}
 .rarrow{color:#d34a4d;font-size:26px;font-weight:700}
 @media(max-width:760px){.rarrow{display:none}.rstep{min-width:100%}}
-</style>
+.bundle-img{width:300px;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:12px;border:1px solid #373b3e}@media(max-width:760px){.bundle-img{width:100%;aspect-ratio:4/5;object-position:center 35%}}</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1901758537682839&ev=PageView&noscript=1"></noscript>
@@ -213,6 +213,7 @@ h2{font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-.04em;margin:0
 
 <section id="bundle" style="padding-top:0"><div class="wrap">
 <div class="bundle-banner" id="bundle-box">
+<img class="bundle-img" id="bundle-img" alt="Men’s minimum Bundle von BLACKFJORD MEN" loading="lazy" hidden>
 <div>
 <div class="eyebrow">Das Set</div>
 <h2 id="bundle-title">Men’s minimum</h2>
@@ -367,6 +368,8 @@ async function init(){
     if(bundle){
       const slug=productSlug(bundle);
       document.getElementById("bundle-title").textContent=bundle.title;
+      const bimg=document.getElementById("bundle-img");
+      if(bundle.featuredImage?.url){bimg.src=bundle.featuredImage.url;bimg.alt=bundle.featuredImage.altText||bundle.title;bimg.hidden=false}
       document.getElementById("bundle-price").innerHTML="<strong>"+money.format(priceOf(bundle))+"</strong> <s>statt 75,70 €</s> – du sparst 15,80 €";
       document.getElementById("bundle-link").href="/produkte/"+slug;
       const v=variantOf(bundle);
